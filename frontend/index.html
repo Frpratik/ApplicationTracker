@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header and navigation remain the same -->
+        <header>
+            <h1><i class="fas fa-briefcase"></i> Job Application Tracker</h1>
+            <div class="header-actions">
+                <button id="themeToggle" class="theme-toggle">
+                    <span class="theme-toggle__slider"></span>
+                </button>
+                <button id="addApplicationBtn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add Application
+                </button>
+                <button id="addResumeBtn" class="btn btn-primary">
+                    <i class="fas fa-file-upload"></i> Add Resume
+                </button>
+            </div>
+        </header>
+
+        <nav>
+            <div class="nav-item active" data-tab="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</div>
+            <div class="nav-item" data-tab="applications"><i class="fas fa-list"></i> Applications</div>
+            <div class="nav-item" data-tab="resumes"><i class="fas fa-file-pdf"></i> Resumes</div>
+            <div class="nav-item" data-tab="analytics"><i class="fas fa-chart-pie"></i> Analytics</div>
+        </nav>
+
+        <main>
+            <!-- Main content remains the same -->
+            <div id="dashboard" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h3>Total Applications</h3>
+                        <p id="totalApplications">0</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Pending</h3>
+                        <p id="pendingApplications">0</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Interviews</h3>
+                        <p id="interviewApplications">0</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Accepted</h3>
+                        <p id="acceptedApplications">0</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Rejected</h3>
+                        <p id="rejectedApplications">0</p>
+                    </div>
+                </div>
+                <h2>Recent Applications</h2>
+                <div id="recentApplications"></div>
+            </div>
+
+            <div id="applications" class="tab-content">
+                <div class="filter-bar">
+                    <input type="text" id="searchInput" placeholder="Search applications...">
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Rejected">Rejected</option>
+                        <option value="Offer">Offer</option>
+                    </select>
+                </div>
+                <div id="applicationsGrid"></div>
+            </div>
+
+            <div id="resumes" class="tab-content">
+                <div id="resumesGrid"></div>
+            </div>
+
+            <div id="analytics" class="tab-content">
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Application Status</h3>
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Applications Over Time</h3>
+                        <canvas id="timeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Application Modal with horizontal layout -->
+    <div id="applicationModal" class="modal">
+        <form id="applicationForm" class="modal-content horizontal-layout">
+            <div class="modal-header">
+                <h2 id="applicationModalTitle">Add New Application</h2>
+                <button type="button" class="close-modal btn btn-secondary"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="form-columns">
+                <div class="form-column">
+                    <div class="form-group">
+                        <label for="company">Company *</label>
+                        <input type="text" id="company" name="company" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Role *</label>
+                        <input type="text" id="role" name="role" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="platform">Platform *</label>
+                        <input type="text" id="platform" name="platform" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Status *</label>
+                        <select id="status" name="status" class="custom-select" required>
+                            <option value="Applied">Applied</option>
+                            <option value="Interview">Interview</option>
+                            <option value="Rejected">Rejected</option>
+                            <option value="Offer">Offer</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-column">
+                    <div class="form-group">
+                        <label for="dateApplied">Date Applied *</label>
+                        <input type="date" id="dateApplied" name="date_applied" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resumeId">Resume</label>
+                        <select id="resumeId" name="resume_id">
+                            <option value="">Select a resume</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reminderDate">Reminder Date</label>
+                        <input type="date" id="reminderDate" name="reminder_date">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" name="notes" rows="4" placeholder="Add any notes about this application..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" class="close-modal btn btn-secondary">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Application</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Resume Modal remains the same -->
+    <div id="resumeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="resumeModalTitle">Add New Resume</h2>
+                <button type="button" class="close-modal btn btn-secondary"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="resumeForm">
+                <div class="form-group">
+                    <label for="versionName">Version Name</label>
+                    <input type="text" id="versionName" name="version_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="resumeFile">Resume File (PDF)</label>
+                    <input type="file" id="resumeFile" name="file" accept=".pdf">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="close-modal btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Resume</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
